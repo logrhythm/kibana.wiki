@@ -69,3 +69,6 @@ This is just a dump of the GET command that Kibana requests to Elasticsearch. We
 ```
 
 This must be done for every dashboard, visualization, and search that you are doing.
+
+### Creating the PR
+Once all your json's are trimmed appropriately, place them in the correct folder under ```kibana/resources/```, either ```dashboards```, ```visualizations```, or ```searches```. These folders are parsed on kibana startup, and everything in them is loaded. In order for your changes to take effect, you will need to delete your Kibana index before building the Kibana rpm and running ```sudo start netmon```. 
