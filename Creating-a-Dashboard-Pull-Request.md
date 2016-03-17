@@ -2,7 +2,7 @@
 After creating your dashboard and any relevant visualizations and searches, you must first export all of them individually. Do not do a bulk export from Kibana, because we need each visualization, search, and dashboard to be contained in its own file in github. 
 
 ### Trimming assets
-Kibana will export them like this:
+Kibana will export your visualizations like this:
 
 
 ```json
@@ -34,4 +34,31 @@ Kibana will export them like this:
     }
   }
 ]
+```
+
+This is just a dump of the GET command that Kibana requests to Elasticsearch. We need this formatted a little differently in order to insert it properly into Elasticsearch on startup. Essentially, all we need is the "value" of the ```source``` "key": "value" pair. Everything up to, and including ```_source: ``` must be removed. Accordingly, you must remove the trailing ```[``` and the last ```}``` at the end of the file. Reformat the remaining lines so that it now looks like this:
+
+```json
+{
+   "title": "Capture Table",
+   "description": "",
+   "hits": 0,
+   "columns": [
+      "SrcIP",
+      "DestIP",
+      "Application",
+      "Duration",
+      "FlowCompleted",
+      "Session",
+      "Captured"
+   ],
+   "sort": [
+      "TimeUpdated",
+      "desc"
+   ],
+   "version": 1,
+   "kibanaSavedObjectMeta": {
+      "searchSourceJSON": "{\"index\":\"network_*\",\"query\":{\"query_string\":{\"analyze_wildcard\":true,\"query\":\"*\"}},\"highlight\":{\"pre_tags\":[\"@kibana-highlighted-field@\"],\"post_tags\":[\"@/kibana-highlighted-field@\"],\"fields\":{\"*\":{}},\"fragment_size\":2147483647},\"filter\":[]}"
+   }
+}
 ```
