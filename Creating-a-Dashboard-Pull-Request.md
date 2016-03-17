@@ -1,7 +1,12 @@
 ### Export new assets
 After creating your dashboard and any relevant visualizations and searches, you must first export all of them individually. Do not do a bulk export from Kibana, because we need each visualization, search, and dashboard to be contained in its own file in github. 
 
-### Trimming assets
+### Assets
+If your new dashboard uses visualizations and/or searches that you have created, or existing visualizations and/or searches that you have modified, you must export all of it. Kibana automatically links elements in the Elasticsearch record for each dashboard, so if you try to load a dashboard that uses a visualization/search that we don't explicitly insert, your dashboard will show an ugly error message that it cannot find the element it is linked to.
+
+Don't forget to export everything individually!
+
+### Trimming asset json
 Kibana will export your visualizations like this:
 
 
@@ -62,3 +67,5 @@ This is just a dump of the GET command that Kibana requests to Elasticsearch. We
    }
 }
 ```
+
+This must be done for every dashboard, visualization, and search that you are doing.
