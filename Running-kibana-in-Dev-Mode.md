@@ -1,3 +1,5 @@
+### Install Dependencies
+
 Install NVM and NodeJS
 ```bash
 curl https://raw.githubusercontent.com/creationix/nvm/v0.25.0/install.sh | bash
@@ -25,8 +27,22 @@ Open ```tasks/test.js``` and comment out "licenses" in the <b>tasks</b> array
     ];
 ```
 
+open ```package.json``` and go to line 34.  Remove "Grunt licenses" from postInstall
+```javascript
+  "scripts": {
+    "test": "grunt test",
+    "start": "node ./src/server/bin/kibana.js",
+    "postinstall": "bower install",
+    "precommit": "grunt lintStagedFiles"
+  },
+```
+
 Install Dependencies
 ```bash
 npm install
-bower install
+```
+
+### Start Kibana in Dev Mode
+```bash
+grunt dev
 ```
