@@ -5,12 +5,13 @@ Install NodeJS
 su root
 curl --silent --location https://rpm.nodesource.com/setup_6.x | bash -
 yum -y install nodejs
+exit #switch back to your user
 ```
 Install Grunt
 ```bash
-npm install -g grunt-cli
-npm install grunt --save-dev
-npm install -g bower
+sudo npm install -g grunt-cli
+sudo npm install grunt --save-dev
+sudo npm install -g bower
 ``` 
 
 Open ```tasks/test.js``` and comment out "licenses" in the <b>tasks</b> array
