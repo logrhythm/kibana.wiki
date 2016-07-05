@@ -1,10 +1,10 @@
 ### Install Dependencies
 
-Install NVM and NodeJS
+Install NodeJS
 ```bash
-curl https://raw.githubusercontent.com/creationix/nvm/v0.25.0/install.sh | bash
-source ~/.bashrc
-nvm install <latest node version>
+su root
+curl --silent --location https://rpm.nodesource.com/setup_6.x | bash -
+yum -y install nodejs
 ```
 Install Grunt
 ```bash
